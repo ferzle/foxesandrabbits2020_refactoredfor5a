@@ -166,8 +166,7 @@ public class Simulator {
 		// Start the thread
 		runThread.start();
 		// Now this method exits, allowing the GUI to update. The simulation is
-		// being
-		// run on a different thread, so the GUI updates as the simulation
+		// being run on a different thread, so the GUI updates as the simulation
 		// continues.
 	}
 

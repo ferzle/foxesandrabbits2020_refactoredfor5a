@@ -4,25 +4,67 @@ import java.util.List;
 import java.util.Random;
 
 /**
+ * This is an animal. There should be more specific documentation here but I
+ * wanted to get this out to you. Update this with better documentation.
  * 
  * @author Charles Cusack, 1/23/2020
  *
  */
 public abstract class Animal {
 
-	protected static final Random rand = Randomizer.getRandom();
-
+	/**
+	 * Do whatever an animal is supposed to do each turn. Add any offspring or
+	 * other new animals to the newAnimals list.
+	 * 
+	 * @param newAnimals
+	 */
 	public abstract void act(List<Animal> newAnimals);
 
+	/**
+	 * 
+	 * @return the maximum number of offspring the animal can have.
+	 */
 	public abstract int getMaxLitterSize();
 
+	/**
+	 * 
+	 * @return the probability that this animal will breed.
+	 */
 	public abstract double getBreedingProbability();
 
+	/**
+	 * 
+	 * @return the maximum age this animal can be before it dies.
+	 */
 	public abstract int getMaxAge();
 
+	/**
+	 *
+	 * @return the minimum age this animal must be before it can breed.
+	 */
 	public abstract int getBreedingAge();
 
+	/**
+	 * 
+	 * This method should be overriden with just one line like this:
+	 * 
+	 * return new Rabbit(randomAge, field, location);
+	 * 
+	 * where Rabbit is replaced with whatever the type of the subclass is.
+	 * 
+	 * @param randomAge
+	 *            Should the age be determined randomly? Else it will be set to
+	 *            0.
+	 * @param field
+	 *            The field to place the animal on.
+	 * @param location
+	 *            The location on the field to place the animal.
+	 * @return A new animal of the given type
+	 */
 	public abstract Animal makeNewAnimal(boolean randomAge, Field field, Location location);
+
+	// ----------------------------------------------------------------------------------
+	protected static final Random rand = Randomizer.getRandom();
 
 	private int age;
 	private boolean alive;
@@ -124,7 +166,7 @@ public abstract class Animal {
 	 *            A list to return newly born foxes.
 	 */
 	protected void giveBirth(List<Animal> newAnimals) {
-		// New foxes are born into adjacent locations.
+		// New animals are born into adjacent locations.
 		// Get a list of adjacent free locations.
 		List<Location> free = field.getFreeAdjacentLocations(location);
 		int births = breed();
